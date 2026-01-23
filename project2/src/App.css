@@ -1,0 +1,22 @@
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+
+ 
+}
+h2 {
+  font-weight: bolder;
+  font-family:cursive;
+  color: rgb(117, 34, 53);
+
+}
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color:black;
+}

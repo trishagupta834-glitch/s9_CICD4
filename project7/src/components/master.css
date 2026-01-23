@@ -1,0 +1,275 @@
+/* master.css - Dark Luxe Sunset Edition */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #0f0f17 0%, #1a0d1a 50%, #200814 100%);
+  color: #f0e6ff;                    /* soft lavender-white */
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+/* ────────────────────────────────────────────────
+   Full-screen container + subtle animated overlay
+───────────────────────────────────────────────── */
+.container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  position: relative;
+  background: radial-gradient(circle at 30% 70%, rgba(120, 40, 100, 0.12), transparent 60%);
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, rgba(255,80,120,0.05), rgba(255,140,80,0.04), transparent);
+  pointer-events: none;
+  animation: subtlePulse 14s ease-in-out infinite alternate;
+}
+
+@keyframes subtlePulse {
+  0%   { opacity: 0.4; transform: scale(1); }
+  100% { opacity: 0.7; transform: scale(1.05); }
+}
+
+/* ────────────────────────────────────────────────
+   Navbar - Dark glass + neon glow on hover
+───────────────────────────────────────────────── */
+.navbar {
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 3.5rem;
+  padding: 1.1rem 2rem;
+  background: rgba(20, 15, 35, 0.68);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 999px;
+  border: 1px solid rgba(180, 90, 140, 0.25);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7),
+              inset 0 1px 4px rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem 3rem;
+  flex-wrap: wrap;
+  transition: all 0.5s ease;
+}
+
+.navbar:hover {
+  box-shadow: 0 25px 70px rgba(120, 40, 100, 0.35),
+              inset 0 1px 6px rgba(255, 255, 255, 0.1);
+}
+
+.navbar a {
+  color: #e0d4ff;
+  font-weight: 600;
+  font-size: 1.15rem;
+  text-decoration: none;
+  padding: 0.8rem 2rem;
+  border-radius: 999px;
+  background: rgba(40, 25, 60, 0.4);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar a:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, #c71585, #ff3366, #ff6b6b);
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 12px 35px rgba(200, 60, 120, 0.5);
+}
+
+.navbar a::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  transition: left 0.7s ease;
+}
+
+.navbar a:hover::before {
+  left: 150%;
+}
+
+/* ────────────────────────────────────────────────
+   Main Card - Deep dark glass with edge glow
+───────────────────────────────────────────────── */
+.card {
+  background: rgba(18, 15, 38, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 32px;
+  border: 1px solid rgba(180, 90, 140, 0.28);
+  box-shadow: 
+    0 30px 90px rgba(0, 0, 0, 0.75),
+    inset 0 2px 15px rgba(255, 255, 255, 0.05),
+    0 0 60px rgba(180, 60, 140, 0.18);
+  padding: 4.5rem 3.5rem;
+  width: 90%;
+  max-width: 640px;
+  text-align: center;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  box-shadow: 
+    0 50px 120px rgba(0, 0, 0, 0.85),
+    inset 0 3px 20px rgba(255, 255, 255, 0.08),
+    0 0 90px rgba(200, 80, 140, 0.25);
+}
+
+/* Title */
+.title {
+  font-size: 3.4rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #ff6b81, #ff9ff3, #ffcd61, #ffa07a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2.8rem;
+  letter-spacing: -1px;
+  text-shadow: 0 6px 25px rgba(180, 60, 140, 0.4);
+}
+
+/* Input */
+.input-wrapper {
+  margin: 2.2rem 0 3.2rem;
+}
+
+.input-box {
+  width: 100%;
+  padding: 1.3rem 1.6rem;
+  font-size: 1.2rem;
+  color: #f0e0ff;
+  background: rgba(35, 25, 55, 0.65);
+  border: 2px solid rgba(180, 90, 140, 0.4);
+  border-radius: 20px;
+  box-shadow: 
+    inset 0 3px 12px rgba(0,0,0,0.5),
+    0 8px 30px rgba(120, 40, 100, 0.25);
+  transition: all 0.4s ease;
+}
+
+.input-box::placeholder {
+  color: rgba(240, 220, 255, 0.45);
+}
+
+.input-box:focus {
+  outline: none;
+  border-color: #ff6b81;
+  background: rgba(45, 30, 65, 0.85);
+  box-shadow: 
+    0 0 0 5px rgba(255, 107, 129, 0.35),
+    inset 0 3px 14px rgba(0,0,0,0.4);
+  color: #ffffff;
+}
+
+/* Buttons */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin: 2.8rem 0;
+}
+
+.glass-btn {
+  background: linear-gradient(135deg, #c71585, #ff3366, #ff6b81);
+  color: white;
+  font-weight: 800;
+  font-size: 1.22rem;
+  padding: 1.1rem 3rem;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 12px 45px rgba(180, 60, 120, 0.45);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-btn:hover {
+  transform: translateY(-8px) scale(1.09);
+  box-shadow: 0 25px 80px rgba(200, 70, 130, 0.65);
+  background: linear-gradient(135deg, #ff6b81, #ff3366, #c71585);
+}
+
+.glass-btn::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -100%;
+  width: 70%;
+  height: 220%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+  transition: left 0.75s;
+}
+
+.glass-btn:hover::before {
+  left: 180%;
+}
+
+/* Output text */
+.output {
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #e0d0ff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  margin-top: 2.2rem;
+}
+
+.output span {
+  font-weight: 900;
+  background: linear-gradient(90deg, #ffcd61, #ff9ff3, #ff6b81);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ────────────────────────────────────────────────
+   Responsive
+───────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .navbar {
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 24px;
+  }
+
+  .navbar a {
+    padding: 0.7rem 1.4rem;
+    font-size: 1.05rem;
+  }
+
+  .card {
+    padding: 3rem 2rem;
+  }
+
+  .title {
+    font-size: 2.6rem;
+  }
+
+  .glass-btn {
+    padding: 1rem 2.4rem;
+    font-size: 1.1rem;
+  }
+}

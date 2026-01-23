@@ -1,0 +1,249 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, 
+    #fff9e6 0%,     /* very pale yellow   */
+    #ffe8d1 30%,    /* light peach-orange  */
+    #ffd9e6 60%,    /* soft pink           */
+    #ffcdd2 100%    /* light coral         */
+  );
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ────────────────────────────────────────────────
+   Full-width Navbar / Header
+───────────────────────────────────────────────── */
+.head {
+  width: 100%;
+  background: rgba(255, 250, 245, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1.2rem 2rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.head h1 {
+  text-align: center;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.8rem;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: #111827;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.nav a:hover {
+  background: rgba(249, 115, 22, 0.12);
+  color: #c2410c;
+}
+
+/* ────────────────────────────────────────────────
+   Main centered container
+───────────────────────────────────────────────── */
+.contact-container {
+  width: 100%;
+  max-width: 1100px;
+  padding: 3rem 1.5rem 4rem;
+}
+
+/* Flex row layout: image left | info right */
+.contact-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 3rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.09);
+  display: flex;
+  flex-direction: row;
+  gap: 3.5rem;
+  align-items: flex-start;
+}
+
+/* Left: Image */
+.photo-section {
+  flex: 0 0 220px;
+}
+
+.photo-section img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+  border: 5px solid #ffffff;
+}
+
+/* Right: Info in flex row format (like table but no borders) */
+.info-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  align-items: baseline;
+  padding: 0.4rem 0;
+}
+
+.info-row .label {
+  font-weight: 700;
+  min-width: 160px;
+  text-align: right;
+  color: #1e40af;          /* indigo blue */
+}
+
+.info-row .value {
+  flex: 1;
+  color: #111827;
+  font-weight: 500;
+}
+
+/* Different colors for different fields (example) */
+.info-row:nth-child(1) .label { color: #1d4ed8; } /* Name - blue */
+.info-row:nth-child(2) .label { color: #b45309; } /* Email - amber */
+.info-row:nth-child(3) .label { color: #059669; } /* Phone - emerald */
+.info-row:nth-child(4) .label { color: #7c3aed; } /* Location - violet */
+.info-row:nth-child(5) .label { color: #c2410c; } /* etc. - orange */
+
+/* Message form below (optional) */
+.message-card {
+  margin-top: 3rem;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 700px;
+}
+
+.message-card h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1.8rem;
+  text-align: center;
+}
+
+.message-card input,
+.message-card textarea {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 1.4rem;
+  border-radius: 10px;
+  border: 1.5px solid #d1d5db;
+  font-size: 1.05rem;
+  background: #f9fafb;
+  transition: all 0.2s ease;
+}
+
+.message-card input:focus,
+.message-card textarea:focus {
+  outline: none;
+  border-color: #f472b6;
+  box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.12);
+}
+
+.message-card textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.message-card button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  color: white;
+  font-size: 1.15rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.message-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(236, 72, 153, 0.3);
+  background: linear-gradient(135deg, #f472b6, #ec4899);
+}
+
+/* ────────────────────────────────────────────────
+   Responsive - stack on smaller screens
+───────────────────────────────────────────────── */
+@media (max-width: 840px) {
+  .contact-card {
+    flex-direction: column;
+    gap: 2.5rem;
+    padding: 2.5rem;
+  }
+
+  .photo-section {
+    align-self: center;
+  }
+
+  .photo-section img {
+    max-width: 220px;
+  }
+
+  .info-row {
+    flex-direction: column;
+    gap: 0.4rem;
+    align-items: flex-start;
+  }
+
+  .info-row .label {
+    text-align: left;
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .head {
+    padding: 1rem;
+  }
+
+  .nav {
+    gap: 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .contact-container {
+    padding: 2rem 1rem;
+  }
+}

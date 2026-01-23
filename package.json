@@ -1,0 +1,1 @@
+{"name":"project2","version":"1.0.0","scripts":{"dev":"vite"},"devDependencies":{"vite":"^7.3.0"},"dependencies":{"react-router-dom":"^7.12.0"}}
